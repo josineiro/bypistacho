@@ -112,8 +112,10 @@ html.menu-abierto .marca{opacity:1 !important}
   opacity:.45}
 .hero .iris{position:absolute;inset:0;clip-path:ellipse(var(--RX,38vmin) var(--RY,24vmin) at 50% var(--CY,44%))}   /* Nacho, 26/10: el óvalo de la hoja del logo, acostado (en el teléfono, parado) */
 .hero .iris video{width:100%;height:100%;object-fit:cover;transform:translate(calc(var(--mx) * 6px),calc(var(--my) * 5px)) scale(1.04)}
-.hero .anillo{position:absolute;left:50%;top:var(--CY,44%);width:calc(var(--RX,38vmin) * 2);height:calc(var(--RY,24vmin) * 2);
-  margin:calc(var(--RY,24vmin) * -1) 0 0 calc(var(--RX,38vmin) * -1);border-radius:50%;
+/* 16/12: la caja del anillo queda quieta (arriba al medio) y lo ubica «translate»: Google contaba como salto de página (CLS 0,136)
+   que el anillo se acomodara al cargar, cuando home.js le pone medidas. Se ve igual. el centro (--CY) llega en px; el valor de reserva va en vh */
+.hero .anillo{position:absolute;left:50%;top:0;width:calc(var(--RX,38vmin) * 2);height:calc(var(--RY,24vmin) * 2);
+  translate:-50% calc(var(--CY,44vh) - 50%);border-radius:50%;
   border:2px solid var(--rojo);animation:respira 6s ease-in-out infinite;opacity:var(--ring,1)}
 /* Nacho y Josué, 10/11: con el óvalo más grande que la pantalla, el borde quedaba como dos rayas rojas. Apagado, no se dibuja */
 .hero.sin-anillo .anillo{visibility:hidden;animation:none}
@@ -154,6 +156,9 @@ html.intro-on .hero .lema{visibility:hidden}
 @media(max-width:760px){
   /* la caja del video toma la forma del video (5:8) para que «cover» no le recorte los costados; sigue en su lugar de siempre, sin posicionar */
   .hero .iris video{width:max(100%,calc(var(--IH,100svh) * .625));max-width:none;margin-left:calc(50% - max(50%,calc(var(--IH,100svh) * .3125)));
+    /* 16/12: si la pantalla visible es baja (barras de Safari, WhatsApp) la caja también crece de alto, a 5:8 del ancho, centrada:
+       si no, el video quedaba más bajo que el óvalo y arriba y abajo asomaba la foto de espera (Rolo, captura del 16/12) */
+    height:max(100%,160vw);margin-top:calc((var(--IH,100svh) - max(var(--IH,100svh),160vw)) / 2);
     transform:translate(0,var(--DY,0px)) scale(calc(var(--VK,1) * 1.015))}
 }
 @media(min-width:761px){
@@ -290,7 +295,7 @@ body{overflow-x:clip}
   /* en el teléfono el óvalo va parado y ocupa el ancho: los dos óvalos chicos se van */
   .hero .iris{clip-path:ellipse(var(--RX,40vw) var(--RY,64vw) at 50% var(--CY,48%));background-image:url(img/poster-reel-o.jpg);     /* 5/11: la foto de espera, del tamaño del óvalo, como el video */
     background-size:var(--VW,80vw) var(--VH,128vw);background-position:50% calc(var(--CY,48%) - var(--VH,128vw) / 2)}
-  .hero .anillo{top:var(--CY,48%)}
+  .hero .anillo{translate:-50% calc(var(--CY,48vh) - 50%)}
   .hero .orbe{display:none}
   .hero .stk.s2{width:9vw !important}     /* Nacho, 30/10: los dos rozan el óvalo, uno arriba a la izquierda y otro abajo a la derecha (home.js, data-angm) */
   .hero .abajo .lema{margin-top:9px}      /* Nacho, 30/10: PISTACHO más abajo; Rolo, 30/10: el texto un poco más abajo, que no quede tan pegado */
